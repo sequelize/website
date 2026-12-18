@@ -624,7 +624,7 @@ User.findAll({
     jsonAttribute: {
       address: {
         // This is the postgres JSONB ?& operator.
-        [Op.hasAllKeys]: ['street', 'city'],
+        [Op.allKeysExist]: ['street', 'city'],
       },
     },
   },
