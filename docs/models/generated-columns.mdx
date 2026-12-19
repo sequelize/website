@@ -120,31 +120,28 @@ The rest of the rules come from your database, and are roughly the same in every
 ## Reading other tables
 
 Databases only compute a generated column from its own row. In PostgreSQL, Sequelize also supports expressions
-that read other tables, such as "the current fuel customer of this location", picked from a join table.
+that read other tables, such as the total of an order, summed from its line items.
 List the associations whose tables the expression reads in `dependsOn`:
 
 ```ts
-class Location extends Model<InferAttributes<Location>, InferCreationAttributes<Location>> {
-  // the newest active link of type 'fuel', whose customer is not deleted
+class Order extends Model<InferAttributes<Order>, InferCreationAttributes<Order>> {
+  declare id: CreationOptional<number>;
+
+  // the sum of the order's line items
   @Attribute(DataTypes.INTEGER)
   @GeneratedAs({
     expression: sql`(
-      SELECT link."customerId" FROM "CustomerLocations" AS link
-        JOIN customers ON customers.id = link."customerId" AND customers."deletedAt" IS NULL
-       WHERE link."locationId" = ${sql.attribute('id')} AND link."endAt" IS NULL AND link.type = 'fuel'
-       ORDER BY link.id DESC
-       LIMIT 1
+      SELECT COALESCE(SUM(item."unitPrice" * item.quantity), 0)
+        FROM "LineItems" AS item
+       WHERE item."orderId" = ${sql.attribute('id')}
     )`,
     // highlight-next-line
-    dependsOn: ['customers'],
+    dependsOn: ['lineItems'],
   })
-  declare fuelCustomerId: CreationOptional<number | null>;
+  declare total: CreationOptional<number>;
 
-  @BelongsTo(() => Customer, { foreignKey: 'fuelCustomerId', foreignKeyConstraints: false })
-  declare fuelCustomer?: NonAttribute<Customer>;
-
-  @BelongsToMany(() => Customer, { through: () => CustomerLocation })
-  declare customers?: NonAttribute<Customer[]>;
+  @HasMany(() => LineItem, 'orderId')
+  declare lineItems?: NonAttribute<LineItem[]>;
 }
 ```
 
@@ -152,8 +149,8 @@ The column is then a regular column that Sequelize keeps up to date with trigger
 
 - When a row of the model is written, a trigger computes the column for that row.
 - When rows of the tables of the associations change, other triggers recompute the column for the rows they affect,
-  found through the keys of the association. For `customers`, a `belongsToMany`, these tables are both the
-  `CustomerLocations` join table and `customers`. They only write the rows whose value changes.
+  found through the keys of the association. For `lineItems`, a `hasMany`, this is the `LineItems` table.
+  For a `belongsToMany`, it is both the join table and the target table. They only write the rows whose value changes.
 - When the triggers are created, the column is computed for the existing rows.
 
 Inside the expression, `sql.attribute()` refers to the columns of the model's table, even within a subquery that
@@ -163,8 +160,8 @@ has columns with the same name.
 add the column, then call `syncGeneratedColumnTriggers` with the model:
 
 ```ts
-await queryInterface.addColumn('Locations', 'fuelCustomerId', { type: DataTypes.INTEGER });
-await queryInterface.syncGeneratedColumnTriggers(sequelize.models.getOrThrow('Location'));
+await queryInterface.addColumn('Orders', 'total', { type: DataTypes.INTEGER });
+await queryInterface.syncGeneratedColumnTriggers(sequelize.models.getOrThrow('Order'));
 ```
 
 It only maintains the columns that already exist, so a migration that adds another column later calls it again.
@@ -247,17 +244,17 @@ In MSSQL, a generated primary key must be stored: Sequelize throws for a virtual
 A generated column can also be a foreign key, including the foreign key of an association:
 
 ```ts
-class Delivery extends Model<InferAttributes<Delivery>, InferCreationAttributes<Delivery>> {
+class Order extends Model<InferAttributes<Order>, InferCreationAttributes<Order>> {
   @Attribute(DataTypes.INTEGER)
-  declare billToCustomerId: number | null;
+  declare billingCustomerId: number | null;
 
   @Attribute(DataTypes.INTEGER)
   @NotNull
-  declare ownerId: number;
+  declare customerId: number;
 
-  // the customer who pays: the bill-to customer if there is one, otherwise the owner
+  // the customer who pays: the billing customer if there is one, otherwise the one who ordered
   @Attribute(DataTypes.INTEGER)
-  @GeneratedAs(sql`COALESCE(${sql.attribute('billToCustomerId')}, ${sql.attribute('ownerId')})`)
+  @GeneratedAs(sql`COALESCE(${sql.attribute('billingCustomerId')}, ${sql.attribute('customerId')})`)
   declare payerId: CreationOptional<number>;
 
   // highlight-next-line
@@ -266,12 +263,12 @@ class Delivery extends Model<InferAttributes<Delivery>, InferCreationAttributes<
 }
 
 // the payer is a regular association, it can be included and filtered on
-const deliveries = await Delivery.findAll({ include: ['payer'] });
+const orders = await Order.findAll({ include: ['payer'] });
 ```
 
 Databases do not allow `ON DELETE SET NULL` or `ON UPDATE CASCADE` on generated columns,
 so Sequelize does not add these default actions to generated foreign keys. You can still set `onDelete: 'CASCADE'` yourself.
-Association setters such as `delivery.setPayer()` cannot change a generated foreign key: change the columns it is computed from instead.
+Association setters such as `order.setPayer()` cannot change a generated foreign key: change the columns it is computed from instead.
 
 Other tables can also reference a generated column, as long as it is unique, by using it as the `targetKey` of a [`@BelongsTo`] association.
 
