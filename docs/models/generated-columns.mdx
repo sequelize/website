@@ -163,7 +163,7 @@ has columns with the same name.
 add the column, then call `syncGeneratedColumnTriggers` with the model:
 
 ```ts
-await queryInterface.addColumn('atu', 'fuelCustomerId', { type: DataTypes.INTEGER });
+await queryInterface.addColumn('Locations', 'fuelCustomerId', { type: DataTypes.INTEGER });
 await queryInterface.syncGeneratedColumnTriggers(sequelize.models.getOrThrow('Location'));
 ```
 
@@ -242,6 +242,7 @@ After `Model.bulkCreate` in MySQL, MariaDB, Oracle and db2, and after static met
 
 A generated column can be [indexed](./indexes.md) or marked unique like any other attribute.
 PostgreSQL is the exception: it cannot index virtual generated columns.
+In MSSQL, a generated primary key must be stored: Sequelize throws for a virtual one.
 
 A generated column can also be a foreign key, including the foreign key of an association:
 
