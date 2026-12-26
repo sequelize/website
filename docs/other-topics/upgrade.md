@@ -861,7 +861,7 @@ In Sequelize 6, it was possible to create an attribute whose name matched these 
 Starting with Sequelize 7, these characters are reserved: defining an attribute whose name includes any of them throws an error.
 
 Any other character is allowed in an attribute name, including dashes, spaces, quotes and non-ASCII characters (e.g. `first-name`, `café`, `名前`),
-because attribute names are always quoted in the SQL that Sequelize generates. Such attributes can be used in `where` objects and in `sql.attribute()` like any other attribute.
+because Sequelize quotes these names in the SQL it generates. Such attributes can be used in `where` objects and in `sql.attribute()` like any other attribute.
 
 This only affects the attribute name, it is still possible to use these characters in the column name.
 
@@ -930,6 +930,25 @@ User.init(
   },
   { sequelize },
 );
+```
+
+### More names are quoted with `quoteIdentifiers: false`
+
+_This only impacts you if you use the deprecated `quoteIdentifiers: false` option with PostgreSQL or Snowflake._
+
+With this option, Sequelize now only leaves a name unquoted if it consists of letters, digits, `_` and `$`, doesn't start with a digit or `$`, and isn't a reserved word.
+On Snowflake, only the letters `a` to `z` and `A` to `Z` count. All other names, such as `first-name`, are quoted, which prevents SQL injection through these names.
+
+Quoted names are case-sensitive, so they must match the name in the database exactly.
+
+This also means that a string such as `'id DESC'` in `order` is now quoted as one column name, instead of being used as raw SQL:
+
+```typescript
+// Instead of doing this:
+User.findAll({ order: ['id DESC'] });
+
+// Do this:
+User.findAll({ order: [['id', 'DESC']] });
 ```
 
 ### Changes to `ConnectionManager`
