@@ -104,7 +104,7 @@ rest of this document:
 
 ## The Node.js event loop
 
-The [Node.js event loop](https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/) is:
+The [Node.js event loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) is:
 
 > what allows Node.js to perform non-blocking I/O operations — despite the fact that JavaScript is
 > single-threaded —
@@ -113,7 +113,7 @@ While the event loop implementation is in C++, here's a simplified JavaScript ps
 that illustrates how Node.js would execute a script named `index.js`:
 
 ```js
-// see: https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/
+// see: https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick
 // see: https://www.youtube.com/watch?v=P9csgxBgaZ8
 // see: https://www.youtube.com/watch?v=PNa9OMajw9w
 const process = require('process');
