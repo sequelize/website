@@ -633,6 +633,34 @@ User.findAll({
 });
 ```
 
+### Numeric JSON keys are not array indexes anymore
+
+_This impacts you if you use a number as a key in a JSON query, with MySQL, MariaDB, Oracle or PostgreSQL._
+
+In Sequelize 6, a key that consists of digits was used as an array index.
+Starting with Sequelize 7, it is the key of a JSON object. Use square brackets for an array index:
+
+```ts
+// Sequelize 6
+User.findAll({
+  where: {
+    'jsonAttribute.0': 'first',
+    // or: jsonAttribute: { 0: 'first' }
+  },
+});
+
+// Sequelize 7
+User.findAll({
+  where: {
+    'jsonAttribute[0]': 'first',
+    // or: jsonAttribute: { '[0]': 'first' }
+  },
+});
+```
+
+The same goes for nested arrays: replace `{ jsonAttribute: { tags: { 0: 'first' } } }` with `{ jsonAttribute: { 'tags[0]': 'first' } }`.
+On PostgreSQL, the old syntax still works for nested arrays, but not for an array at the top level of the attribute.
+
 ### Array replacements are treated as SQL arrays instead of SQL lists
 
 _Pull Request [#15598]_
