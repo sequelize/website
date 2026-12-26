@@ -431,12 +431,14 @@ User.belongsToMany(Country, {
 
 ### Changes to `sequelize.sync`
 
-_Pull Request [#14619]_
+_Pull Requests [#14619], [#18689]_
 
 - DB2 does not force all indexes to be unique anymore (this was a bug)
 - When using DB2, we do not force columns that are part of an index to be non-null.
   The database still requires this to be the case, but we don't do it silently for you anymore.
 - A few bugs in how indexes were named have been fixed. This means your index names could change.
+- `sync()` does not add missing indexes to tables that already exist anymore, unless the `alter` option is used.
+  If you add an index to a model whose table already exists, use `sync({ alter: true })` or a migration to create it.
   ``
 
 ### Proper schema support for MySQL
@@ -1228,3 +1230,4 @@ stop working in a future major release.
 [#15598]: https://github.com/sequelize/sequelize/pull/15598
 [#16514]: https://github.com/sequelize/sequelize/pull/16514
 [#18540]: https://github.com/sequelize/sequelize/pull/18540
+[#18689]: https://github.com/sequelize/sequelize/pull/18689
