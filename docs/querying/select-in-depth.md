@@ -733,7 +733,7 @@ In PostgreSQL, the `phoneNumber` of each contact is then missing from the result
 | Snowflake                  | 255            | Not tested                                       |
 | SQLite                     | No limit       |                                                  |
 
-Set the [`minifyAliases`](pathname:///api/v7/interfaces/_sequelize_core.index.Options.html#minifyAliases) option to `true` to use short aliases instead. You can set it for all queries:
+Set the `minifyAliases` option to `true` to use short aliases instead. You can set it for all queries:
 
 ```ts
 const sequelize = new Sequelize({
@@ -743,7 +743,7 @@ const sequelize = new Sequelize({
 });
 ```
 
-Or for a single query:
+Or [for a single query](pathname:///api/v7/interfaces/_sequelize_core.index.FindOptions.html#minifyaliases):
 
 ```ts
 await Project.findAll({
