@@ -10,6 +10,7 @@ A curated list of awesome projects surrounding Sequelize.
 - [Sequelize-Nest](https://docs.nestjs.com/recipes/sql-sequelize) - Sequelize integration in [nest](https://github.com/nestjs/nest).
 - [sequelizejs-decorators](https://www.npmjs.com/package/sequelizejs-decorators) decorators for composing sequelize models.
 - [kysely-sequelize](https://www.npmjs.com/package/kysely-sequelize) - A toolkit (dialect, type translators, etc.) that allows using your existing Sequelize instance with [Kysely](https://www.kysely.dev).
+- [@paymos/sequelize](https://github.com/Paymos-labs/sequelize-paymos) - Sequelize 6 models, transactional webhook deduplication, and monotonic invoice status projection for [Paymos](https://paymos.io/docs/webhooks/verify) webhooks.
 
 ## Code generation & visualisers
 

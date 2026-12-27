@@ -57,6 +57,7 @@ title: Resources
 ### Integrations
 
 - [kysely-sequelize](https://www.npmjs.com/package/kysely-sequelize) - A toolkit (dialect, type translators, etc.) that allows using your existing Sequelize instance with [Kysely](https://www.kysely.dev).
+- [@paymos/sequelize](https://github.com/Paymos-labs/sequelize-paymos) - Sequelize 6 models, transactional webhook deduplication, and monotonic invoice status projection for [Paymos](https://paymos.io/docs/webhooks/verify) webhooks.
 
 ### Joi
 
