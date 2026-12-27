@@ -251,15 +251,16 @@ try {
     },
     { transaction },
   );
-
-  // If the execution reaches this line, no errors were thrown.
-  // We commit the transaction.
-  await t.commit();
 } catch (error) {
   // If the execution reaches this line, an error was thrown.
   // We rollback the transaction.
-  await t.rollback();
+  await transaction.rollback();
+  throw error;
 }
+
+// If the execution reaches this line, no errors were thrown.
+// We commit the transaction.
+await transaction.commit();
 ```
 
 Note that innoDB (MariaDB and MySQL) will still automatically rollback transactions in case of deadlock. [Read more on this here](https://github.com/sequelize/sequelize/pull/12841).

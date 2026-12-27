@@ -253,21 +253,23 @@ module.exports = {
         unique: true,
         transaction,
       });
-      await transaction.commit();
     } catch (err) {
       await transaction.rollback();
       throw err;
     }
+
+    await transaction.commit();
   },
   async down(queryInterface) {
     const transaction = await queryInterface.sequelize.startUnmanagedTransaction();
     try {
       await queryInterface.removeColumn('Person', 'petName', { transaction });
-      await transaction.commit();
     } catch (err) {
       await transaction.rollback();
       throw err;
     }
+
+    await transaction.commit();
   },
 };
 ```
