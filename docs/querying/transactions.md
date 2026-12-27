@@ -328,17 +328,8 @@ This allows you to insert or update rows that violate constraints,as long as you
 
 In Sequelize, you can enable this behavior by setting the `constraintChecking` option to `DEFERRED`:
 
-```ts
-import { ConstraintChecking } from '@sequelize/core';
+```ts deferrable#constraint-checking +imports
 
-await sequelize.transaction(
-  {
-    constraintChecking: ConstraintChecking.DEFERRED,
-  },
-  async t => {
-    // Your code
-  },
-);
 ```
 
 You can also specify which constraints to defer by passing an array of constraint names:
@@ -445,23 +436,14 @@ It is the equivalent of a `finally` block in a `try/catch` statement, but for tr
 
 Queries within a `transaction` can be performed with locks:
 
-```js
-return User.findAll({
-  limit: 1,
-  lock: true,
-  transaction: t1,
-});
+```ts transaction#lock-update +imports
+
 ```
 
 Queries within a transaction can skip locked rows:
 
-```js
-return User.findAll({
-  limit: 1,
-  lock: true,
-  skipLocked: true,
-  transaction: t2,
-});
+```ts transaction#skip-locked
+
 ```
 
 [`sequelize.transaction`]: pathname:///api/v7/classes/_sequelize_core.index.Sequelize.html#transaction
