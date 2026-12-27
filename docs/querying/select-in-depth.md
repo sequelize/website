@@ -694,6 +694,86 @@ const author = await Author.findOne({
 });
 ```
 
+### Shortening long aliases
+
+Sequelize gives each column of an included model an alias that contains the full path to that column.
+With deeply nested includes, this alias can become longer than your database allows:
+
+```ts
+const projects = await Project.findAll({
+  include: [
+    {
+      association: 'organization',
+      include: [
+        {
+          association: 'departments',
+          include: [{ association: 'employees', include: ['emergencyContacts'] }],
+        },
+      ],
+    },
+  ],
+});
+```
+
+```sql
+-- This alias has 64 characters
+"organization->departments->employees->emergencyContacts"."phoneNumber"
+  AS "organization.departments.employees.emergencyContacts.phoneNumber"
+```
+
+In PostgreSQL, the `phoneNumber` of each contact is then missing from the results. What happens depends on the database:
+
+| Database                   | Maximum length | Result of a longer alias                         |
+| -------------------------- | -------------- | ------------------------------------------------ |
+| PostgreSQL                 | 63 bytes       | Missing values or records, **without an error**  |
+| MySQL                      | 256 characters | Missing values or records, **without an error**  |
+| MariaDB                    | 256 characters | Missing values **without an error**, or an error |
+| SQL Server, Oracle and DB2 | 128            | Error                                            |
+| IBM i                      | 128            | Not tested                                       |
+| Snowflake                  | 255            | Not tested                                       |
+| SQLite                     | No limit       |                                                  |
+
+Set the `minifyAliases` option to `true` to use short aliases instead. You can set it for all queries:
+
+```ts
+const sequelize = new Sequelize({
+  dialect: PostgresDialect,
+  // highlight-next-line
+  minifyAliases: true,
+});
+```
+
+Or [for a single query](pathname:///api/v7/interfaces/_sequelize_core.index.FindOptions.html#minifyaliases):
+
+```ts
+await Project.findAll({
+  include: [/* ... */],
+  // highlight-next-line
+  minifyAliases: true,
+});
+```
+
+```sql
+"organization->departments->employees->emergencyContacts"."phoneNumber" AS "_10"
+```
+
+This only changes the SQL. Sequelize restores the original names, so the results stay the same.
+
+:::caution
+
+Sequelize does not change raw SQL, so `literal('"organization.name"')` no longer works with this option.
+Refer to the column through its association instead:
+
+```ts
+await Project.findAll({
+  include: ['organization'],
+  order: [['organization', 'name', 'ASC']],
+  minifyAliases: true,
+});
+```
+
+:::
+
 ## Ordering
 
 ### Basics
