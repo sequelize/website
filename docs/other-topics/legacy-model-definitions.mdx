@@ -2,7 +2,6 @@
 title: Legacy Model Definitions
 ---
 
-import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -213,18 +212,18 @@ Some attribute definitions don't actually need to be provided to `Model.init`, t
 The typings for Sequelize v5 allowed you to define models without specifying types for the attributes.
 This is still possible for backwards compatibility and for cases where you feel strict typing for attributes isn't worth it.
 
-import modelInitNoAttributesExample from '!!raw-loader!@site/.sequelize/v7/packages/core/test/types/typescript-docs/model-init-no-attributes.ts';
+```ts model-init-no-attributes#
 
-<CodeBlock className="language-typescript">{modelInitNoAttributesExample}</CodeBlock>
+```
 
 ### Usage of `Sequelize#define`
 
 In Sequelize versions before v5, the default way of defining a model involved using [`Sequelize#define`](pathname:///api/v7/classes/_sequelize_core.index.Sequelize.html#define).
 It's still possible to define models with that, and you can also add typings to these models using interfaces.
 
-import defineExample from '!!raw-loader!@site/.sequelize/v7/packages/core/test/types/typescript-docs/define.ts';
+```ts define#
 
-<CodeBlock className="language-typescript">{defineExample}</CodeBlock>
+```
 
 ## Column Options
 

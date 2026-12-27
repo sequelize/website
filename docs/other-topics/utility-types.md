@@ -9,7 +9,7 @@ Here is an example of a utility method that requests a Model Class, and returns 
 ```typescript
 import {
   ModelStatic,
-  ModelAttributeColumnOptions,
+  NormalizedAttributeOptions,
   Model,
   InferAttributes,
   InferCreationAttributes,
@@ -69,7 +69,7 @@ Here is an example of a utility function that requests a Model Class, and the na
 ```typescript
 import {
   ModelStatic,
-  ModelAttributeColumnOptions,
+  NormalizedAttributeOptions,
   Model,
   InferAttributes,
   InferCreationAttributes,
@@ -80,7 +80,7 @@ import {
 export function getAttributeMetadata<M extends Model>(
   model: ModelStatic<M>,
   attributeName: keyof Attributes<M>,
-): ModelAttributeColumnOptions {
+): NormalizedAttributeOptions {
   const attribute = model.modelDefinition.attributes.get(attributeName);
   if (attribute == null) {
     throw new Error(`Attribute ${attributeName} does not exist on model ${model.name}`);

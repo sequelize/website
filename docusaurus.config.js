@@ -29,7 +29,13 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       {
         docs: {
-          remarkPlugins: [[require('@docusaurus/remark-plugin-npm2yarn'), { sync: true }]],
+          remarkPlugins: [
+            [require('@docusaurus/remark-plugin-npm2yarn'), { sync: true }],
+            [
+              require('./src/remark-examples.mjs').remarkExamples,
+              { dir: '.sequelize/v7/packages/core/test/types/typescript-docs' },
+            ],
+          ],
           sidebarPath: require.resolve('./sidebars.js'),
           editUrl: 'https://github.com/sequelize/website/tree/main/',
           showLastUpdateAuthor: true,

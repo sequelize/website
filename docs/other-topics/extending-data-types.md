@@ -105,7 +105,7 @@ We also have 4 methods that can be implemented to define how the Data Type seria
   By default, if `toBindableValue` returns a string, this method will escape that string as a SQL string.
 
 ```typescript
-import { DataTypes, StringifyOptions } from '@sequelize/core';
+import { DataTypes } from '@sequelize/core';
 
 export class MyDateType extends DataTypes.ABSTRACT<Date> {
   // [...] truncated example
@@ -120,8 +120,8 @@ export class MyDateType extends DataTypes.ABSTRACT<Date> {
     return value.toISOString();
   }
 
-  escape(value: Date, options: StringifyOptions): string {
-    return options.dialect.escapeString(value.toISOString());
+  escape(value: Date): string {
+    return this._getDialect().escapeString(value.toISOString());
   }
 }
 ```
