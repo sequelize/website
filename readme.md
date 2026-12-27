@@ -10,7 +10,7 @@ This website is built using [Docusaurus 2](https://docusaurus.io/).
 # install local dependencies using yarn
 yarn
 
-# download the sequelize repository (used for including tested code snippets & generating jsdoc)
+# download the sequelize repository (used for the documentation of Sequelize 7 & generating jsdoc)
 yarn sync
 ```
 
@@ -22,19 +22,10 @@ yarn start
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
-### Code examples
+### Documentation
 
-The documentation of Sequelize 7 can show examples from the [main repository](https://github.com/sequelize/sequelize/tree/main/packages/core/test/types/typescript-docs), where CI type-checks them.
-Add an empty code block with the name of the file and the example:
-
-````md
-```ts transaction#lock-update +imports
-
-```
-````
-
-- `+imports` also shows the `@sequelize/*` imports that the example uses.
-- `define#`, without the name of an example, shows the whole file.
+- The documentation of Sequelize 7 is in the [`docs` folder of the main repository](https://github.com/sequelize/sequelize/tree/main/docs). `yarn sync` downloads it to `.sequelize/v7/docs`.
+- The documentation of Sequelize 6 is in `versioned_docs/version-6.x.x`.
 
 ### Build
 
