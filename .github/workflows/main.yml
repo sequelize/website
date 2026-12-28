@@ -8,6 +8,10 @@ on:
     branches:
       - main
 
+# An older build must not replace a newer one
+concurrency:
+  group: production
+
 jobs:
   build:
     runs-on: ubuntu-latest
