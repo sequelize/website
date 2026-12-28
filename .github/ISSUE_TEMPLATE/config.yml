@@ -6,3 +6,6 @@ contact_links:
   - name: 🔧 Having issues with Sequelize features?
     url: https://github.com/sequelize/sequelize/issues/new/choose
     about: Please file an issue in the Sequelize repository.
+  - name: 📗 Found an issue in the documentation of Sequelize 7?
+    url: https://github.com/sequelize/sequelize/issues/new/choose
+    about: Please file an issue in the Sequelize repository.
