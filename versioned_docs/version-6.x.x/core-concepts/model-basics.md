@@ -159,6 +159,16 @@ const user = new User({ id: 1 });
 user.id; // 1
 ```
 
+### Optimistic locking
+
+To enable [optimistic locking](../other-topics/optimistic-locking.md), set `version: true` in the options passed to `sequelize.define` or `Model.init`.
+
+```js
+const User = sequelize.define('User', { firstName: DataTypes.STRING }, { version: true });
+```
+
+This adds a `version` attribute to the model. If the table already exists, use a [migration](../other-topics/migrations.md) to add a non-null integer `version` column with a default of `0`.
+
 ## Table name inference
 
 Observe that, in both methods above, the table name (`Users`) was never explicitly defined. However, the model name was given (`User`).
