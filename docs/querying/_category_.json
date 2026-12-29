@@ -1,9 +1,0 @@
-{
-  "position": 5,
-  "label": "Querying",
-  "collapsible": true,
-  "collapsed": false,
-  "link": {
-    "type": "generated-index"
-  }
-}
