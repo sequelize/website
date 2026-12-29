@@ -29,15 +29,16 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       {
         docs: {
-          remarkPlugins: [
-            [require('@docusaurus/remark-plugin-npm2yarn'), { sync: true }],
-            [
-              require('./src/remark-examples.mjs').remarkExamples,
-              { dir: '.sequelize/v7/packages/core/test/types/typescript-docs' },
-            ],
-          ],
+          // The documentation of v7 is in the main repository
+          path: '.sequelize/v7/docs',
+          remarkPlugins: [[require('@docusaurus/remark-plugin-npm2yarn'), { sync: true }]],
           sidebarPath: require.resolve('./sidebars.js'),
-          editUrl: 'https://github.com/sequelize/website/tree/main/',
+          /** @param {{ docPath: string; version: string; versionDocsDirPath: string }} params */
+          editUrl({ docPath, version, versionDocsDirPath }) {
+            return version === 'current'
+              ? `https://github.com/sequelize/sequelize/tree/main/docs/${docPath}`
+              : `https://github.com/sequelize/website/tree/main/${versionDocsDirPath}/${docPath}`;
+          },
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
           versions: {

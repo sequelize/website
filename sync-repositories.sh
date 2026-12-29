@@ -12,7 +12,7 @@ mkdir -p "$API_DIR"
 
 # ======================================
 #  Sequelize v7 (typedoc + docusaurus)
-#  Cloned to its own folder because the documentation can import some of its files at build time
+#  Cloned to its own folder because the documentation of v7 is in its docs folder
 # ======================================
 
 # Clear generated directories
@@ -20,7 +20,7 @@ rm -rf "$DOCS_DIR/v7"
 rm -rf "$API_DIR/v7"
 
 # Get sources
-git clone -b main --single-branch "$MAIN_REPO_URL" --depth 1 "$DOCS_DIR/v7"
+git clone -b main --single-branch "$MAIN_REPO_URL" --filter=blob:none "$DOCS_DIR/v7"
 
 pushd "$DOCS_DIR/v7"
 yarn # Install branch deps & build
